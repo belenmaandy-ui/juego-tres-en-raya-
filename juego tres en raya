@@ -1,0 +1,40 @@
+def print_board(tablero):
+   para fila en tablero:
+       print(" | ".join(fila))
+       print("-" * 9)
+
+def check_winner(tablero, jugador):
+   para fila en el tablero:
+       si todos(s == jugador para s en la fila):
+           devuelve Verdadero
+   
+   para columna en el rango(3):
+       si todos(tablero[fila][columna] == jugador para fila en el rango(3)):
+           devuelve Verdadero
+
+   si todos(tablero[i][i] == jugador para i en rango(3)) o todos(tablero[i][2 - i] == jugador para i en rango(3)):
+       devuelve Verdadero
+   
+   devuelve Falso
+
+tablero = [[" " para _ en rango(3)] para _ en rango(3)]
+jugador = "X"
+
+para _ en rango(9):
+   print_board(tablero)
+   fila, col = map(int, input(f"Jugador {jugador}, ingrese fila y columna (0-2): ").split())
+
+   si tablero[fila][col] == " ":
+       tablero[fila][col] = jugador
+       si comprobar_ganador(tablero, jugador):
+           imprimir_tablero(tablero)
+           print(f"¡El jugador {jugador} gana!")
+           break
+       jugador = "O" si jugador == "X" de lo contrario "X"
+   de lo contrario:
+       print("¡Movimiento inválido! Inténtalo de nuevo.")
+
+de lo contrario:
+   print("¡Es un empate!")
+
+ 
